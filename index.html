@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang='id'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>SIBELAJAR</title>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Public+Sans:wght@400;600&display=swap'>
+<link rel='stylesheet' href='css/style.css'>
+</head>
+<body>
+<div class='wrap'>
+<header>
+  <div><h1>SIBELAJAR</h1><p class='sub'>Asisten belajar yang menjawab dari materi, lengkap dengan sumbernya</p></div>
+  <label>Peran <select id='role'><option value='mahasiswa'>Mahasiswa</option><option value='admin'>Admin materi</option></select></label>
+</header>
+<nav id='nav'>
+  <button aria-selected='true' data-t='tanya'>Tanya materi</button>
+  <button aria-selected='false' data-t='ringkas'>Ringkasan</button>
+  <button aria-selected='false' data-t='latih'>Latihan</button>
+  <button aria-selected='false' data-t='materi'>Materi</button>
+  <button aria-selected='false' data-t='log'>Log</button>
+  <button aria-selected='false' data-t='atur'>Pengaturan</button>
+</nav>
+
+<section id='tanya' class='tab on'>
+  <div class='row'><input id='qin' type='text' placeholder='Contoh: Apa fungsi crossover pada algoritma genetika?'><button id='qgo'>Tanya</button></div>
+  <div id='chat'></div>
+</section>
+
+<section id='ringkas' class='tab'>
+  <div class='row'><select id='sdoc'></select><button id='sgo'>Buat ringkasan</button></div>
+  <div id='sout'></div>
+</section>
+
+<section id='latih' class='tab'>
+  <div class='row'><select id='qdoc'></select><button id='qzgo'>Buat 3 soal</button></div>
+  <div id='qzout'></div>
+</section>
+
+<section id='materi' class='tab'>
+  <div id='doclist'></div>
+  <div id='adm' hidden>
+    <h2>Tambah materi</h2>
+    <input id='dt' type='text' placeholder='Judul materi'>
+    <textarea id='dx' rows='5' placeholder='Tempel teks materi, atau pilih berkas .txt / .md di bawah' style='margin-top:8px'></textarea>
+    <div class='row'><input id='df' type='file' accept='.txt,.md'><button id='dadd'>Simpan materi</button></div>
+    <p id='dmsg' class='note'></p>
+  </div>
+</section>
+
+<section id='log' class='tab'>
+  <table id='logt'><thead><tr><th>Waktu</th><th>Peristiwa</th><th>Status</th><th>ms</th></tr></thead><tbody></tbody></table>
+  <p class='note'>Log hanya mencatat peristiwa teknis, bukan isi pertanyaan atau jawaban.</p>
+</section>
+
+<section id='atur' class='tab'>
+  <h2>Pengaturan AI</h2>
+  <p class='note'>Aplikasi ini memanggil Gemini API langsung dari browser Anda. API key hanya disimpan di browser untuk sesi ini dan tidak dikirim ke server lain.</p>
+  <label>API key Gemini<input id='akey' type='password' autocomplete='off' placeholder='Tempel API key dari Google AI Studio'></label>
+  <label>Nama model<input id='amodel' type='text'></label>
+  <div class='row'><button id='asave'>Simpan pengaturan</button></div>
+  <p id='amsg' class='note'></p>
+</section>
+
+<p class='note'>Jawaban dibuat AI dari materi di tab Materi dan bukan jaminan kebenaran. Periksa sumber yang ditampilkan. Latihan hanya umpan balik belajar, bukan penilaian resmi dosen.</p>
+</div>
+
+<script src='js/materi.js'></script>
+<script src='js/llm.js'></script>
+<script src='js/app.js'></script>
+</body>
+</html>
