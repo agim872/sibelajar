@@ -19,6 +19,7 @@
   <button aria-selected='false' data-t='latih'>Latihan</button>
   <button aria-selected='false' data-t='materi'>Materi</button>
   <button aria-selected='false' data-t='log'>Log</button>
+  <button aria-selected='false' data-t='foto'>Foto catatan</button>
   <button aria-selected='false' data-t='atur'>Pengaturan</button>
 </nav>
 
@@ -33,7 +34,19 @@
 </section>
 
 <section id='latih' class='tab'>
-  <div class='row'><select id='qdoc'></select><button id='qzgo'>Buat 3 soal</button></div>
+  <div class='row'><select id='qdoc'></select></div>
+  <div class='row'>
+    <select id='qmode'>
+      <option value='pilih'>Pilih level sendiri</option>
+      <option value='bertahap'>Bertahap: rendah ke tinggi</option>
+    </select>
+    <select id='qlevel'>
+      <option value='rendah'>Level rendah</option>
+      <option value='sedang'>Level sedang</option>
+      <option value='tinggi'>Level tinggi</option>
+    </select>
+  </div>
+  <div class='row'><button id='qzgo'>Mulai latihan</button></div>
   <div id='qzout'></div>
 </section>
 
@@ -53,6 +66,18 @@
   <p class='note'>Log hanya mencatat peristiwa teknis, bukan isi pertanyaan atau jawaban.</p>
 </section>
 
+<section id='foto' class='tab'>
+  <h2>Foto catatan ke teks</h2>
+  <p class='note'>Ambil foto catatan atau papan tulis, ubah menjadi teks, perbaiki bila perlu, lalu simpan sebagai materi. Foto dikirim ke layanan Gemini, jadi jangan memotret data pribadi.</p>
+  <input id='ff' type='file' accept='image/*'>
+  <div id='fprev'></div>
+  <div class='row'><button id='fgo'>Ubah ke teks</button></div>
+  <input id='ft' type='text' placeholder='Judul catatan'>
+  <textarea id='fx' rows='8' placeholder='Hasil teks dari foto muncul di sini' style='margin-top:8px'></textarea>
+  <div class='row'><button id='fsave'>Simpan sebagai materi</button></div>
+  <p id='fmsg' class='note' role='status'></p>
+</section>
+
 <section id='atur' class='tab'>
   <h2>Pengaturan AI</h2>
   <p class='note'>Aplikasi ini memanggil Gemini API langsung dari browser Anda. API key hanya disimpan di browser untuk sesi ini dan tidak dikirim ke server lain.</p>
@@ -68,5 +93,6 @@
 <script src='js/materi.js'></script>
 <script src='js/llm.js'></script>
 <script src='js/app.js'></script>
+<script src='js/ocr.js'></script>
 </body>
 </html>
